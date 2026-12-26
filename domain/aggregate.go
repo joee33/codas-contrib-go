@@ -2,13 +2,13 @@ package domain
 
 type Aggregate[T any] interface {
 	Entity[T]
-	AddEvent(event DomainEvent[T])
-	PendingEvents() []DomainEvent[T]
+	AddEvent(event DomainEvent)
+	PendingEvents() []DomainEvent
 }
 
 type aggregate[T any] struct {
 	Entity[T]
-	pendingEvents []DomainEvent[T]
+	pendingEvents []DomainEvent
 }
 
 func NewAggregate[T any](id T, meta ...*Meta) Aggregate[T] {
@@ -20,7 +20,7 @@ func NewAggregateNoID[T any](meta ...*Meta) Aggregate[T] {
 func RestoreAggregate[T any](id T, meta ...*Meta) Aggregate[T] {
 	return &aggregate[T]{RestoreEntity(id, meta...), nil}
 }
-func (a *aggregate[T]) PendingEvents() []DomainEvent[T] { return a.pendingEvents }
-func (a *aggregate[T]) AddEvent(event DomainEvent[T]) {
+func (a *aggregate[T]) PendingEvents() []DomainEvent { return a.pendingEvents }
+func (a *aggregate[T]) AddEvent(event DomainEvent) {
 	a.pendingEvents = append(a.pendingEvents, event)
 }
