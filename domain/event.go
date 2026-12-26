@@ -2,7 +2,6 @@ package domain
 
 import (
 	"context"
-	"fmt"
 	"time"
 
 	"github.com/google/uuid"
@@ -34,8 +33,9 @@ func NewDomainEvent(ctx context.Context, aggregateRootID any) DomainEvent {
 	}
 }
 
+// String() is a placeholder method that should be overridden by derived domain events to provide a meaningful string representation of the event.
 func (e *domainEvent) String() string {
-	return fmt.Sprintf("DomainEvent[%s][%s]:AggregateRootID=%v:OccurredAt=%s", e.String(), e.id, e.aggregateRootID, e.occurredAt.Format(time.RFC3339))
+	return "Derived DomainEvent not implemented"
 }
 
 func (e *domainEvent) Ctx() context.Context {
